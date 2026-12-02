@@ -19,9 +19,11 @@ Never swap them. Keep the cloned voice's own pace: don't slow it down or speed i
 
 - Questions participants and families actually ask. Never repeat a topic already in
   `api/_social/library.json`.
-- Each video answers one question, and ends with a short, honest reason to choose H&W, built only
-  from the canonical facts in `CLAUDE.md`: the five languages, reply within 2 business hours,
-  female or male worker on request, all plan types, the right service footprint.
+- Each video answers one question. The H&W part (languages, phone, "reply in 2 business hours",
+  female or male worker) is **optional**: the user said on 2 Dec 2026 "we don't always have to
+  mention this". Use it where it fits the topic, and leave it out where the answer is the whole
+  point (complaints, privacy, aged care). When used, build it only from the canonical facts in
+  `CLAUDE.md`.
 - Any line about funding, eligibility or NDIA process gets flagged for human review before
   posting.
 
@@ -30,7 +32,8 @@ Never swap them. Keep the cloned voice's own pace: don't slow it down or speed i
 1. **Hook question** (spoken, about 3 s), over a drawing of someone with that question.
 2. **The answer, in 2–3 short beats.** Each beat gets a graphic card.
 3. **A short scene drawing between cards**, so the video alternates drawing → card → drawing.
-4. **The H&W reason**, on a card: languages, phone 0433 604 507, "Reply in 2 business hours".
+4. **Optional: the H&W reason**, on a card: languages, phone 0433 604 507, "Reply in 2 business
+   hours". Only where it fits the topic (see Topics).
 5. **End:** "Save this, and share it with someone who needs it", over the end drawing with the
    paper end note.
 
@@ -94,8 +97,21 @@ phone number for speech as "0433, 604, 507" and "H&W" as "H and W".
   The logo is at the top, with a two-line title in Caveat 112 px: line 2 is purple with a
   hand-drawn underline. The drawing goes below on paper. The cover is held for 0.5 s at the
   start of the video, so Buffer can pick it with `thumbnailOffset: 250`.
-- Buffer: IG Reel + IG Story (story at +5 min, `shouldShareToFeed: false`) + TikTok. Never IG
-  trial reels. Never a TikTok story. `isAiGenerated: false`.
+- Every video goes out as three posts: **IG Reel 8:00am**, **IG Story 8:05am** and **TikTok 8:00am**
+  (Brisbane time, the next free weekday after the current queue). Provider IG channel
+  `6ac701536a5c39ccb64a8708`, provider TikTok channel `6ac701786a5c39ccb64a87f4`.
+  - Reel and TikTok use the video with the cover held at the start, `thumbnailOffset: 250`.
+  - The Story uses `kit.story()`: the video framed smaller with a feathered edge on its own paper.
+    It has no caption, `type: story` and `shouldShareToFeed: false`.
+  - Never IG trial reels. Never a TikTok story. Always `isAiGenerated: false`.
+  - Videos are hosted on Higgsfield media (`media_upload` → PUT with `If-None-Match: *` →
+    `media_confirm`) and posted by their cloudfront URL.
+- **IG caption:** the hook question, then the answer in 2–4 short lines. Add the H&W line only if the
+  video has one. End with "Questions? Call The Health & Well-being Hub on 0433 604 507. We reply
+  within 2 business hours.", then `#NDIS #NDISAustralia #NowYouKnow #LoganQLD #BrisbaneNDIS` + 2
+  topic tags.
+- **TikTok caption:** one short hook line + 5 tags (`#NDIS … #NowYouKnow`).
+- No em dashes in captions.
 
 ## Cost (Higgsfield credits, Dec 2026)
 
