@@ -57,7 +57,7 @@ def v07(v, T):
     v.staged('g1', 'lav', [big(220, 'Not <span class="p">covered:</span>')] + [tag(x, y, ICON[i], l, r) for (x, y, r), (i, l) in zip(TAGS3, [('plane', 'Flights'), ('bed', 'Hotels'), ('ticket', 'Tickets')])])
     v.staged('g2', 'dark', [big(200, 'Going<br><span class="l">overseas?</span>', 140, CREAM)] + rows(600, [(ICON['globe'], 'Extra rules', ''), (ICON['note'], 'Some supports', 'can stop if you&#39;re away long')], left=150))
     v.staged('end', None, end_note('Enjoy the trip.', 'Ask before you book.', SHARE))
-    return [('anim', 1, 0), ('anim', 2, T('like a support worker')), ('card', 'g1', T('but the ndis'), [T('but the ndis'), T('hotels'), T('or tickets')]),
+    return [('anim', 1, 0), ('anim', 2, T('like a support worker')), ('card', 'g1', T('but the ndis'), [T('but the ndis'), T('flights'), T('hotels'), T('or tickets')]),
             ('card', 'g2', T('going overseas'), [T('going overseas'), T('there are extra'), T('and some supports')]),
             ('anim', 3, T('talk to your provider')), ('end', 4, T('save this'))]
 
@@ -70,7 +70,7 @@ def v08(v, T):
     return [('anim', 1, 0), ('card', 'g1', T('core is for'), [T('core is for'), T('everyday')]), ('anim', 2, T('like help at home')),
             ('card', 'g2', T('capacity building'), [T('capacity building'), T('helps you build')]), ('anim', 3, T('like therapy')),
             ('card', 'g3', T('capital is for'), [T('capital is for'), T('equipment'), T('changes to your home')]),
-            ('card', 'g4', T('core money'), [T('core money'), T('the other two')]), ('end', 4, T('save this'))]
+            ('card', 'g4', T('core money'), [T('core money'), T('the other two'), T('the other two') + 0.5]), ('end', 4, T('save this'))]
 
 def v09(v, T):
     v.staged('g1', 'lav', [big(220, 'A <span class="p">nominee</span>', 160), note(600, 'Someone the NDIA appoints', 'to act for you', CREAM), note(900, 'If you need help', 'making decisions', CREAM, rot=1)])
@@ -87,7 +87,7 @@ def v10(v, T):
     v.staged('g3', 'beige', [big(230, 'Start <span class="p">here:</span>')] + rows(580, [(ICON['talk'], 'Your therapist', ''), (ICON['group'], 'Or your coordinator', '')], left=170, text=DARK, sub=PURPLE, line=PURPLE))
     v.staged('end', None, end_note('Safer at home.', 'Ask for help.', SHARE))
     return [('anim', 1, 0), ('card', 'g1', T('the ndis may'), [T('the ndis may'), T('for home changes')]),
-            ('card', 'g2', T('small changes'), [T('small changes'), T('bigger changes')]), ('anim', 2, T('often a report')),
+            ('card', 'g2', T('small changes'), [T('small changes'), T('like grab'), T('bigger changes')]), ('anim', 2, T('often a report')),
             ('card', 'g3', T('start by talking'), [T('start by talking'), T('therapist', 2), T('support coordinator')]), ('anim', 3, T('they can help')), ('end', 4, T('save this'))]
 
 def v11(v, T):
@@ -104,8 +104,8 @@ def v12(v, T):
     v.staged('g2', 'dark', [big(230, 'Providers', 150, CREAM)] + rows(560, [(ICON['eye'], 'Only what they need', ''), (ICON['lock'], 'Kept private', '')], left=150))
     v.staged('g3', 'beige', [big(230, 'Family can <span class="p">help?</span>', 140)] + [tag(x, y, ICON[i], l, r, size=52) for (x, y, r), (i, l) in zip(TAGS2, [('check', 'You can say yes'), ('note', 'Change your mind')])])
     v.staged('end', None, end_note('Your information.', 'Your choice.', SHARE))
-    return [('anim', 1, 0), ('card', 'g1', T('you decide'), [T('you decide')]), ('card', 'g2', T('your providers'), [T('your providers'), T('and they must')]),
-            ('anim', 2, T('you can ask a')), ('anim', 3, T('want a family')), ('card', 'g3', T('you can say yes'), [T('you can say yes'), T('and you can change')]),
+    return [('anim', 1, 0), ('card', 'g1', T('you decide'), [T('you decide')]), ('card', 'g2', T('your providers'), [T('your providers'), T('only see'), T('and they must')]),
+            ('anim', 2, T('you can ask a')), ('anim', 3, T('want a family')), ('card', 'g3', T('you can say yes'), [T('you can say yes'), T('you can say yes') + 0.35, T('and you can change')]),
             ('end', 4, T('your information', 2))]
 
 def v13(v, T):
