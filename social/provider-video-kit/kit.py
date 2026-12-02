@@ -82,16 +82,17 @@ def paper(x, y, w, h, inner, rot=0, col='#E8DFCF', tape=True):
 def tag(x, y, icon, label, rot=0, w=360, h=300, size=58):
     """Paper tag: icon over a short label."""
     return paper(x, y, w, h, icon + f'<div class="h" style="font-size:{size}px;margin-top:10px">{label}</div>', rot)
-def rows(top, items, left=72, text=CREAM, gap=290):
+def rows(top, items, left=72, text=CREAM, gap=290, sub=LILAC, line=LILAC):
     """Approved step list: icon in a paper circle + one short line, joined by a dashed line. Returns one element per row."""
     out = []
+    subc = sub
     for i, (icon, txt, sub) in enumerate(items):
         y = top + i * gap
         e = (f'<div class="paper" style="position:absolute;left:{left}px;top:{y}px;width:180px;height:180px;border-radius:50%;display:flex;align-items:center;justify-content:center;{TX()}">{icon}</div>'
              f'<div class="h" style="position:absolute;left:{left + 230}px;top:{y + (8 if sub else 42)}px;width:760px;font-size:92px;color:{text}">{txt}</div>'
-             + (f'<div class="s" style="position:absolute;left:{left + 234}px;top:{y + 112}px;font-size:46px;color:{LILAC}">{sub}</div>' if sub else ''))
+             + (f'<div class="s" style="position:absolute;left:{left + 234}px;top:{y + 112}px;font-size:46px;color:{subc}">{sub}</div>' if sub else ''))
         if i: e = (f'<svg style="position:absolute;left:{left + 80}px;top:{y - 104}px" width="20" height="100"><path d="M10 6 V94" stroke="{LILAC}" '
-                   'stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/></svg>') + e
+                   'stroke-width="7" stroke-dasharray="14 12" stroke-linecap="round"/></svg>').replace(LILAC, line, 1) + e
         out.append(e)
     return out
 def sticker(y, txt, size=70):
@@ -119,6 +120,24 @@ def end_note(line1, line2, share):
 def _svg(w, h, vb, body): return f'<svg width="{w}" height="{h}" viewBox="{vb}">{body}</svg>'
 _st = f'stroke="{INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
 ICON = {
+    'briefcase': _svg(110, 100, '0 0 70 64', f'<path d="M24 16 V10 Q24 6 28 6 H42 Q46 6 46 10 V16" fill="none" stroke="{INK}" stroke-width="4"/><rect x="6" y="16" width="58" height="42" rx="6" fill="{PURPLE}" {_st}/><path d="M6 32 H64" stroke="{INK}" stroke-width="3"/>'),
+    'book': _svg(110, 96, '0 0 70 60', f'<path d="M35 12 Q22 4 6 8 V52 Q22 48 35 56 Q48 48 64 52 V8 Q48 4 35 12 Z" fill="{PURPLE}" {_st}/><path d="M35 12 V56" stroke="{INK}" stroke-width="3"/>'),
+    'heart': _svg(104, 96, '0 0 64 60', f'<path d="M32 56 C10 40 4 30 4 20 C4 10 12 4 20 4 C26 4 30 8 32 12 C34 8 38 4 44 4 C52 4 60 10 60 20 C60 30 54 40 32 56 Z" fill="{PURPLE}" {_st}/>'),
+    'plane': _svg(110, 110, '0 0 64 64', f'<path d="M30 6 Q34 2 36 6 L38 26 L60 38 V44 L38 38 L36 52 L44 58 V62 L32 59 L20 62 V58 L28 52 L26 38 L4 44 V38 L26 26 Z" fill="{PURPLE}" {_st}/>'),
+    'bed': _svg(120, 90, '0 0 80 56', f'<rect x="4" y="22" width="72" height="22" rx="4" fill="{PURPLE}" {_st}/><rect x="10" y="12" width="20" height="12" rx="4" fill="{CREAM}" {_st}/><path d="M4 10 V54 M76 30 V54" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'),
+    'ticket': _svg(120, 80, '0 0 80 52', f'<path d="M4 8 H76 V20 Q68 26 76 32 V44 H4 V32 Q12 26 4 20 Z" fill="{PURPLE}" {_st}/><path d="M52 10 V42" stroke="{CREAM}" stroke-width="3" stroke-dasharray="5 4"/>'),
+    'globe': _svg(104, 104, '0 0 64 64', f'<circle cx="32" cy="32" r="27" fill="{PURPLE}" {_st}/><path d="M5 32 H59 M32 5 C18 18 18 46 32 59 C46 46 46 18 32 5" fill="none" stroke="{CREAM}" stroke-width="3"/>'),
+    'mobile': _svg(80, 110, '0 0 44 64', f'<rect x="4" y="2" width="36" height="60" rx="6" fill="{PURPLE}" {_st}/><rect x="9" y="9" width="26" height="40" rx="2" fill="{CREAM}"/><circle cx="22" cy="55" r="3" fill="{CREAM}"/>'),
+    'lock': _svg(90, 104, '0 0 52 62', f'<path d="M14 26 V18 Q14 6 26 6 Q38 6 38 18 V26" fill="none" stroke="{INK}" stroke-width="5"/><rect x="5" y="26" width="42" height="32" rx="6" fill="{PURPLE}" {_st}/><circle cx="26" cy="40" r="4" fill="{CREAM}"/>'),
+    'eye': _svg(120, 80, '0 0 80 50', f'<path d="M4 25 Q40 -8 76 25 Q40 58 4 25 Z" fill="{CREAM}" {_st}/><circle cx="40" cy="25" r="12" fill="{PURPLE}"/><circle cx="40" cy="25" r="4" fill="{INK}"/>'),
+    'check': _svg(100, 100, '0 0 60 60', f'<circle cx="30" cy="30" r="26" fill="{PURPLE}" {_st}/><path d="M17 31 L26 40 L44 21" fill="none" stroke="{CREAM}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
+    'cross': _svg(100, 100, '0 0 60 60', f'<circle cx="30" cy="30" r="26" fill="{INK}" {_st}/><path d="M20 20 L40 40 M40 20 L20 40" stroke="{CREAM}" stroke-width="6" stroke-linecap="round"/>'),
+    'home': _svg(110, 104, '0 0 64 60', f'<path d="M6 28 L32 6 L58 28" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 26 V56 H52 V26" fill="{PURPLE}" {_st}/><rect x="26" y="38" width="12" height="18" fill="{CREAM}"/>'),
+    'rail': _svg(120, 90, '0 0 80 56', f'<path d="M8 40 H72" stroke="{PURPLE}" stroke-width="9" stroke-linecap="round"/><path d="M14 40 V52 M66 40 V52" stroke="{INK}" stroke-width="5" stroke-linecap="round"/><path d="M4 52 H76" stroke="{INK}" stroke-width="3"/>'),
+    'ramp': _svg(120, 90, '0 0 80 56', f'<path d="M4 52 L60 22 H76 V52 Z" fill="{PURPLE}" {_st}/><path d="M10 40 L60 12 H76" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'),
+    'walker': _svg(100, 110, '0 0 56 64', f'<path d="M12 10 H44 M12 10 L8 60 M44 10 L48 60 M10 36 H46" fill="none" stroke="{PURPLE}" stroke-width="6" stroke-linecap="round"/><circle cx="8" cy="60" r="3.5" fill="{INK}"/><circle cx="48" cy="60" r="3.5" fill="{INK}"/>'),
+    'coins': _svg(110, 100, '0 0 66 60', f'<ellipse cx="26" cy="44" rx="20" ry="8" fill="{PURPLE}" {_st}/><ellipse cx="26" cy="34" rx="20" ry="8" fill="{PURPLE}" {_st}/><ellipse cx="42" cy="22" rx="20" ry="8" fill="{LAV}" {_st}/>'),
+    'note': _svg(90, 104, '0 0 52 62', f'<path d="M6 4 H36 L46 14 V58 H6 Z" fill="{CREAM}" {_st}/><path d="M14 24 H38 M14 34 H38 M14 44 H30" stroke="{PURPLE}" stroke-width="4" stroke-linecap="round"/>'),
     'handset': _svg(96, 96, '0 0 64 64', f'<path d="M17 6 C11 6 6 12 6 19 C6 40 24 58 45 58 C52 58 58 53 58 47 L56 41 L44 37 L38 43 C30 39 25 34 21 26 L27 20 L23 8 Z" fill="{PURPLE}" {_st}/>'),
     'talk': _svg(104, 96, '0 0 70 64', f'<path d="M6 8 H64 V44 H28 L14 58 V44 H6 Z" fill="{PURPLE}" {_st}/><circle cx="22" cy="26" r="4.5" fill="{CREAM}"/><circle cx="35" cy="26" r="4.5" fill="{CREAM}"/><circle cx="48" cy="26" r="4.5" fill="{CREAM}"/>'),
     'headset': _svg(104, 104, '0 0 100 100', f'<path d="M18 58 V48 a32 32 0 0 1 64 0 V58" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/><rect x="10" y="52" width="18" height="28" rx="6" fill="{PURPLE}" {_st}/><rect x="72" y="52" width="18" height="28" rx="6" fill="{PURPLE}" {_st}/>'),
@@ -215,3 +234,21 @@ def story(video, out):
           '[0:v]scale=842:1498,format=rgba[v];[1:v]format=gray[m];[v][m]alphamerge[vm];[2:v]format=yuv420p[bg];[bg][vm]overlay=119:226:shortest=1,format=yuv420p[o]',
           '-map', '[o]', '-map', '0:a', '-t', f'{d}', '-c:v', 'libx264', '-crf', '19', '-preset', 'fast', '-c:a', 'copy', '-movflags', '+faststart', out])
     os.remove(paper)
+
+
+# ---------- timing from the narration ----------
+def _norm(w): return ''.join(c for c in w.lower() if c.isalnum())
+def finder(words):
+    """T('phrase', n=1): start time of the n-th place the phrase is spoken (matching ignores punctuation and case)."""
+    toks = [_norm(x['w']) for x in words]
+    def T(phrase, n=1):
+        p = [_norm(x) for x in phrase.split()]; hits = [i for i in range(len(toks) - len(p) + 1) if toks[i:i + len(p)] == p]
+        if len(hits) < n: raise KeyError(f'phrase not found: {phrase!r}')
+        return words[hits[n - 1]]['s']
+    return T
+
+def crop_clip(src, box, out):
+    """Crop an animation to the drawn area (box from the 768x1376 drawing) and fill 1080x1920, keeping it sharp."""
+    k = 720 / box['W']
+    x, y, w, h = [round(box[q] * k) for q in ('x', 'y', 'w', 'h')]; h = min(h, 1280 - y)
+    _run(['-i', src, '-vf', f'crop={w}:{h}:{x}:{y},scale=1080:1920:flags=lanczos,unsharp=5:5:0.5', '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', out])
