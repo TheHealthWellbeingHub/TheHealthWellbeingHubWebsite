@@ -29,7 +29,7 @@ def v02(v, T):
             ('anim', 3, T('check your')), ('end', 4, T('save this'))]
 
 def v03(v, T):
-    v.staged('g1', 'dark', [big(200, 'Never <span class="l">share</span>', 150, CREAM)] + rows(500, [(ICON['lock'], 'Your myGov password', ''), (ICON['coins'], 'Your bank details', '')], left=110))
+    v.staged('g1', 'dark', [big(200, 'Never <span class="l">share</span>', 150, CREAM)] + rows(500, [(ICON['lock'], 'myGov password', ''), (ICON['coins'], 'Your bank details', '')], left=110))
     v.staged('g2', 'lav', [big(230, 'Red <span class="p">flags</span>', 170)] + tags(TAGS2, [('note', 'Pressure to sign'), ('coins', 'Gifts or cash')], 54))
     v.staged('g3', 'beige', [big(200, 'Not <span class="p">sure?</span>', 150)] + rows(520, [(ICON['handset'], 'Call the NDIA', '1800 800 110'), (ICON['eye'], 'Report a scam', '1800 650 717')], left=110, gap=320, **DK))
     v.staged('end', None, end('Not sure?', 'Hang up.'))
@@ -55,7 +55,7 @@ def v05(v, T):
             ('anim', 3, T('ask your doctor')), ('end', 4, T('save this'))]
 
 def v06(v, T):
-    v.staged('g1', 'dark', [big(180, 'A support <span class="l">must:</span>', 140, CREAM)] + rows(440, [(ICON['heart'], 'Link to your disability', ''), (ICON['coins'], 'Be value for money', ''), (ICON['check'], 'Be likely to help', '')], left=110, gap=270))
+    v.staged('g1', 'dark', [big(180, 'A support <span class="l">must:</span>', 140, CREAM)] + rows(440, [(ICON['heart'], 'Linked to disability', ''), (ICON['coins'], 'Be value for money', ''), (ICON['check'], 'Be likely to help', '')], left=110, gap=270))
     v.staged('g2', 'lav', [big(230, 'It <span class="p">can&#39;t</span> be:', 160)] + tags(TAGS2, [('book', 'Health or school'), ('bag', 'Rent or groceries')], 52))
     v.staged('end', None, end('Your disability.', 'Your supports.'))
     return [('anim', 1, 0), ('anim', 2, T('its how')), ('card', 'g1', T('a support must'), [T('a support must'), T('be linked'), T('good value'), T('and likely')]),
@@ -119,7 +119,7 @@ def v12(v, T):
 
 def v13(v, T):
     v.staged('g1', 'lav', [big(250, 'The NDIS<br><span class="p">may pay</span>', 160), note(760, 'if your disability', 'makes these jobs hard')])
-    v.staged('g2', 'dark', [big(200, 'Not <span class="l">covered:</span>', 150, CREAM)] + rows(500, [(ICON['group'], 'Jobs others at home', 'would normally do'), (ICON['cross'], 'Big landscaping', '')], left=110, gap=320))
+    v.staged('g2', 'dark', [big(200, 'Not <span class="l">covered:</span>', 150, CREAM)] + rows(500, [(ICON['group'], 'Shared chores', 'others at home would do'), (ICON['cross'], 'Big landscaping', '')], left=110, gap=320))
     v.staged('g3', 'lav', [big(230, 'H&amp;W can help with<br><span class="p">daily living</span>', 120), phone(700)])
     v.staged('end', None, end('A tidy home.', 'A safer home.'))
     return [('anim', 1, 0), ('card', 'g1', T('the ndis may'), [T('the ndis may'), T('if your disability')]), ('anim', 2, T('like cleaning')),
@@ -139,7 +139,7 @@ def v14(v, T):
             ('card', 'g4', T('call us'), [T('call us'), T('we reply')]), ('end', 4, T('save this'))]
 
 def v15(v, T):
-    v.staged('g1', 'lav', [big(180, 'Health <span class="p">system</span>', 150)] + rows(450, [(ICON['heart'], 'GP and hospital', ''), (ICON['note'], 'Medicines', ''), (ICON['bed'], 'Treatment when sick', '')], left=110, gap=270, **DK))
+    v.staged('g1', 'lav', [big(180, 'Health <span class="p">system</span>', 150)] + rows(450, [(ICON['heart'], 'GP and hospital', ''), (ICON['note'], 'Medicines', ''), (ICON['bed'], 'Treatment', '')], left=110, gap=270, **DK))
     v.staged('g2', 'dark', [big(180, 'The <span class="l">NDIS</span>', 150, CREAM)] + rows(450, [(ICON['home'], 'Help at home', ''), (ICON['walker'], 'Equipment', ''), (ICON['book'], 'Building skills', '')], left=110, gap=270))
     v.staged('end', None, end('Health or disability?', 'Ask first.'))
     return [('anim', 1, 0), ('card', 'g1', T('healthcare is'), [T('healthcare is'), T('like your gp'), T('medicines'), T('and treatment')]),
