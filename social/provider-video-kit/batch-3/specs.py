@@ -35,7 +35,7 @@ def v03(v, T):
     v.staged('end', None, end('Not sure?', 'Hang up.'))
     return [('anim', 1, 0), ('card', 'g1', T('never share'), [T('never share'), T('mygov'), T('or your bank')]), ('anim', 2, T('dont sign')),
             ('card', 'g2', T('and be careful'), [T('and be careful'), T('and be careful') + 0.5, T('gifts')]), ('anim', 3, T('not sure')),
-            ('card', 'g3', T('hang up'), [T('hang up'), T('call the ndia'), T('to report')]), ('end', 4, T('save this'))]
+            ('card', 'g3', T('call the ndia'), [T('call the ndia'), T('call the ndia') + 0.4, T('to report')]), ('end', 4, T('save this'))]
 
 def v04(v, T):
     v.staged('g1', 'lav', [big(200, 'Start <span class="p">here</span>', 160)] + rows(520, [(ICON['handset'], 'Call the NDIA', '1800 800 110'), (ICON['talk'], 'Or a local area', 'coordinator')], left=110, gap=320, **DK))
@@ -76,8 +76,8 @@ def v08(v, T):
     v.staged('g2', 'dark', [big(200, 'They can <span class="l">help:</span>', 140, CREAM)] + rows(470, [(ICON['note'], 'Apply', ''), (ICON['book'], 'Use your plan', ''), (ICON['group'], 'Find groups', '')], left=200, gap=260))
     v.staged('g3', 'beige', [big(230, 'Children <span class="p">under 9?</span>', 140), note(700, 'An early childhood', 'partner', LAV)])
     v.staged('end', None, end('Ask your LAC.', 'They can help.'))
-    return [('anim', 1, 0), ('card', 'g1', T('is a local'), [T('is a local'), T('they work')]), ('anim', 2, T('they can help')),
-            ('card', 'g2', T('help you understand'), [T('help you understand'), T('help you understand') + 0.2, T('and use'), T('they can also')]),
+    return [('anim', 1, 0), ('card', 'g1', T('is a local'), [T('is a local'), T('is a local') + 0.6]), ('anim', 2, T('they work with')),
+            ('card', 'g2', T('they can help'), [T('they can help'), T('help you apply'), T('and use'), T('they can also')]),
             ('card', 'g3', T('for children'), [T('for children'), T('early childhood')]), ('anim', 3, T('an lac cant')), ('end', 4, T('save this'))]
 
 def v09(v, T):
@@ -85,8 +85,8 @@ def v09(v, T):
     v.staged('g2', 'dark', [big(330, 'No extra fees<br><span class="l">on top.</span>', 150, CREAM)])
     v.staged('g3', 'beige', [big(250, 'Self <span class="p">managed?</span>', 150), note(700, 'Different rules.', 'Check first.', LAV)])
     v.staged('end', None, end('Know the limit.', 'Ask questions.'))
-    return [('anim', 1, 0), ('card', 'g1', T('if your plan'), [T('if your plan'), T('providers cant')]), ('card', 'g2', T('they also cant'), [T('they also cant')]),
-            ('anim', 2, T('self-managed')), ('card', 'g3', T('different rules'), [T('different rules'), T('so check')]), ('anim', 3, T('read your')), ('end', 4, T('save this'))]
+    return [('anim', 1, 0), ('card', 'g1', T('if your plan'), [T('if your plan'), T('providers cant')]), ('anim', 2, T('they also cant')),
+            ('card', 'g3', T('self-managed'), [T('self-managed'), T('different rules')]), ('anim', 3, T('read your')), ('end', 4, T('save this'))]
 
 def v10(v, T):
     v.staged('g1', 'lav', [big(250, 'Short <span class="p">notice?</span>', 160), note(700, 'Providers can', 'charge for it')])
@@ -113,9 +113,9 @@ def v12(v, T):
     v.staged('g2', 'dark', [big(230, 'May be <span class="l">funded:</span>', 140, CREAM)] + rows(560, [(ICON['bag'], 'Help to shop', ''), (ICON['pot'], 'Help to cook', '')], left=170))
     v.staged('g3', 'beige', [big(230, 'Meal <span class="p">delivery?</span>', 150)] + tags(TAGS2, [('check', 'NDIS: making it'), ('coins', 'You: the food')], 52))
     v.staged('end', None, end('Shop. Cook.', 'Eat well.'))
-    return [('anim', 1, 0), ('card', 'g1', T('the food itself'), [T('the food itself'), T('groceries')]), ('anim', 2, T('but it may')),
-            ('card', 'g2', T('help to shop'), [T('help to shop'), T('help to shop') + 0.2, T('and cook')]), ('anim', 3, T('if your disability')),
-            ('card', 'g3', T('meal delivery'), [T('meal delivery'), T('the preparation'), T('you still pay')]), ('end', 4, T('save this'))]
+    return [('anim', 1, 0), ('card', 'g1', T('the food itself'), [T('the food itself'), T('groceries')]),
+            ('card', 'g2', T('but it may'), [T('but it may'), T('help to shop'), T('and cook')]), ('anim', 2, T('if your disability')),
+            ('card', 'g3', T('meal delivery'), [T('meal delivery'), T('the preparation'), T('you still pay')]), ('anim', 3, T('special diet')), ('end', 4, T('save this'))]
 
 def v13(v, T):
     v.staged('g1', 'lav', [big(250, 'The NDIS<br><span class="p">may pay</span>', 160), note(760, 'if your disability', 'makes these jobs hard')])
@@ -181,8 +181,7 @@ def v19(v, T):
     v.staged('g3', 'beige', [big(250, 'You&#39;ll <span class="p">need</span>', 160), note(700, 'Reports, like', 'from an OT', LAV)])
     v.staged('end', None, end('The right home.', 'Built for you.'))
     return [('anim', 1, 0), ('card', 'g1', T('it stands for'), [T('it stands for'), T('its housing')]), ('anim', 2, T('only a small')),
-            ('card', 'g2', T('sda pays'), [T('sda pays'), T('sda pays') + 0.3, T('support in the')]), ('anim', 3, T('youll usually')),
-            ('card', 'g3', T('like from'), [T('like from'), T('like from') + 0.4]), ('end', 4, T('save this'))]
+            ('card', 'g2', T('sda pays'), [T('sda pays'), T('sda pays') + 0.3, T('support in the')]), ('anim', 3, T('youll usually')), ('end', 4, T('save this'))]
 
 BUILD = {f'{i:02d}': f for i, f in enumerate([v01, v02, v03, v04, v05, v06, v07, v08, v09, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19], 1)}
 FIX = {'MyGov': 'myGov', 'MyGov.': 'myGov.', 'My': 'my', 'Healthcare': 'Health care', 'center': 'centre'}
