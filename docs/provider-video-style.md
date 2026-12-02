@@ -95,7 +95,8 @@ phone number for speech as "0433, 604, 507" and "H&W" as "H and W".
 
 - Cover: grid style, the same as the rest of the provider grid (`covers2.py` / `covers3.py`).
   The logo is at the top, with a two-line title in Caveat 112 px: line 2 is purple with a
-  hand-drawn underline. The drawing goes below on paper. The cover is held for 0.5 s at the
+  hand-drawn underline. The drawing goes below on paper. The paper fades in behind the title
+  (solid to y 600, clear by y 820), so a full-bleed drawing never sits under the words. The cover is held for 0.5 s at the
   start of the video, so Buffer can pick it with `thumbnailOffset: 250`.
 - Every video goes out as three posts: **IG Reel 8:00am**, **IG Story 8:05am** and **TikTok 8:00am**
   (Brisbane time, the next free weekday after the current queue). Provider IG channel
