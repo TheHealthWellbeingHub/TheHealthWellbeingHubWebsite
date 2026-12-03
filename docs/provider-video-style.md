@@ -102,8 +102,8 @@ phone number for speech as "0433, 604, 507" and "H&W" as "H and W".
   (Brisbane time, the next free weekday after the current queue). Provider IG channel
   `6ac701536a5c39ccb64a8708`, provider TikTok channel `6ac701786a5c39ccb64a87f4`.
   - Reel and TikTok use the video with the cover held at the start, `thumbnailOffset: 250`.
-  - The Story uses `kit.story()`: the video framed smaller with a feathered edge on its own paper.
-    It has no caption, `type: story` and `shouldShareToFeed: false`.
+  - The Story uses the same full-screen video as the Reel (decided 3 Dec 2026: the framed `kit.story()`
+    version made everything too small to read). It has no caption, `type: story` and `shouldShareToFeed: false`.
   - Never IG trial reels. Never a TikTok story. Always `isAiGenerated: false`.
   - Videos are hosted on Higgsfield media (`media_upload` → PUT with `If-None-Match: *` →
     `media_confirm`) and posted by their cloudfront URL.
