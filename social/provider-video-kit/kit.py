@@ -227,11 +227,12 @@ def compose(v, seg, out, music, drift=None, end=None, LEAD=0.3, X=0.7, FPS=30, c
 
 def story(video, out):
     """IG Story version (posted at +5 min, no caption): the finished video at 842x1498 with a feathered edge,
-    over a blurred paper background taken from the top of its own first frame."""
+    over a blurred paper background taken from the top of its own first frame.
+    setsar=1 matters: stretching the 160px strip to 1920 marks pixels 12x wide, and Instagram shows that as a thin band."""
     d = _dur(video); paper = os.path.splitext(out)[0] + '_paper.png'
-    _run(['-ss', '0', '-i', video, '-frames:v', '1', '-vf', 'crop=1080:160:0:20,scale=1080:1920,gblur=sigma=25', paper])
+    _run(['-ss', '0', '-i', video, '-frames:v', '1', '-vf', 'crop=1080:160:0:20,scale=1080:1920,setsar=1,gblur=sigma=25', paper])
     _run(['-i', video, '-loop', '1', '-t', f'{d}', '-i', KIT + '/story-mask.png', '-loop', '1', '-t', f'{d}', '-i', paper, '-filter_complex',
-          '[0:v]scale=842:1498,format=rgba[v];[1:v]format=gray[m];[v][m]alphamerge[vm];[2:v]format=yuv420p[bg];[bg][vm]overlay=119:226:shortest=1,format=yuv420p[o]',
+          '[0:v]scale=842:1498,format=rgba[v];[1:v]format=gray[m];[v][m]alphamerge[vm];[2:v]format=yuv420p[bg];[bg][vm]overlay=119:226:shortest=1,format=yuv420p,setsar=1[o]',
           '-map', '[o]', '-map', '0:a', '-t', f'{d}', '-c:v', 'libx264', '-crf', '19', '-preset', 'fast', '-c:a', 'copy', '-movflags', '+faststart', out])
     os.remove(paper)
 
