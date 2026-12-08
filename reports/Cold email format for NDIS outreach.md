@@ -111,8 +111,8 @@ Hi {{First Name}},
 covering Ipswich."}}
 
 I'm Ibrahim from The Health & Well-being Hub. We're a registered
-NDIS provider in Logan, and we now do the NDIS admin for other
-providers:
+NDIS provider in Logan, and we built H&W Hub, an app that does
+the NDIS admin for you:
 
 - the right NDIS item on every shift
 - notes done before clock-out
@@ -129,7 +129,7 @@ The Health & Well-being Hub
 
 --
 The Health & Well-being Hub, 73 Jacaranda Avenue, Logan QLD 4114
-ABN 91 643 237 045 | thehealthwellbeinghub.com
+ABN 91 643 237 045 | thehealthwellbeinghub.io
 Not for you? Just reply "no thanks" and I won't email again.
 ```
 
@@ -144,7 +144,8 @@ Could you pass this to whoever looks after rostering or NDIS
 claims? Thanks.
 
 I'm Ibrahim from The Health & Well-being Hub, a registered NDIS
-provider in Logan. We now do the NDIS admin for other providers:
+provider in Logan. We built H&W Hub, an app that does the NDIS
+admin for you:
 
 - the right NDIS item on every shift
 - notes done before clock-out
@@ -161,7 +162,7 @@ The Health & Well-being Hub
 
 --
 The Health & Well-being Hub, 73 Jacaranda Avenue, Logan QLD 4114
-ABN 91 643 237 045 | thehealthwellbeinghub.com
+ABN 91 643 237 045 | thehealthwellbeinghub.io
 Not for you? Just reply "no thanks" and I won't email again.
 ```
 
@@ -174,7 +175,7 @@ Hi {{First Name|there}},
 
 Quick follow-up on my note below. If chasing shift notes or
 checking NDIS items before you claim takes up your week, that's
-the part we'd do for you. You'd still sign off on it.
+the part H&W Hub does for you. You'd still sign off on it.
 
 Worth a 10 minute chat?
 
@@ -197,8 +198,8 @@ admin. Who's the best person to talk to about rostering and
 claims?"
 
 If it's the right person:
-"We're a registered NDIS provider in Logan too. We do the NDIS
-admin for other providers: right item on every shift, notes before
+"We're a registered NDIS provider in Logan too. We built an NDIS
+admin app, H&W Hub: right item on every shift, notes before
 clock-out, checks flagged before they expire. You still approve
 everything. Is that something you'd want to see?"
 
@@ -207,7 +208,7 @@ If no: thank them, mark them "no thanks" and stop the sequence.
 
 Voicemail (one only, under 20 seconds):
 "Hi, it's Ibrahim from The Health & Well-being Hub in Logan. I sent
-you an email about doing your NDIS admin for you. My number is
+you an email about our app that does your NDIS admin. My number is
 0433 604 507. That's 0433 604 507. Thanks."
 ```
 
@@ -220,7 +221,7 @@ Hi {{First Name|there}},
 
 I'll leave it after this one.
 
-If NDIS admin ever gets too much, here's what we do: the right
+If NDIS admin ever gets too much, here's what H&W Hub does: the right
 NDIS item on every shift, notes before clock-out, checks flagged
 before they expire, and changes when you ask. You approve all of
 it.
