@@ -27,6 +27,8 @@ alter any of them, stop and confirm with the user rather than guessing.
 |---|---|
 | NDIS registration number | **4050045262** |
 | ABN | **91 643 237 045** |
+| Legal entity name (ABN register) | **The Trustee for H & W H Business Trust** — use this exactly for ad accounts, verification and invoices |
+| D-U-N-S number | **749126985** — Dun & Bradstreet, registered to The Trustee for H & W H Business Trust, 73 Jacaranda Ave, Logan Central QLD 4114 (confirmed 9 Dec 2026 from D&B's email) |
 | Base location | Logan Central, Queensland |
 | Street address | 73 Jacaranda Avenue, Logan QLD 4114 |
 | Public domain | thehealthwellbeinghub.com |
